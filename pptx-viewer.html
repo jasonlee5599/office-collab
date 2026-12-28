@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>办公协同画布</title>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <main class="plugin-pane work-mode-annotate" id="pluginPane">
+    <header class="doc-bar">
+      <div class="doc-title-wrap">
+        <span class="ppt-icon" aria-hidden="true">P</span>
+        <div class="doc-file">
+          <span id="docTitle" class="doc-title">办公协同画布</span>
+          <span class="save-state">
+            <span id="saveStatusPill" class="save-pill" aria-live="polite">正在打开演示稿…</span>
+            <span id="tabDirtyDot" class="dirty-dot" aria-hidden="true" hidden>●</span>
+          </span>
+        </div>
+      </div>
+      <div class="mode-segmented" role="tablist" aria-label="画布操作模式">
+        <button id="btnModeAnnotate" type="button" role="tab" aria-selected="true">批注模式</button>
+        <button id="btnModeEdit" type="button" role="tab" aria-selected="false" disabled>编辑模式</button>
+      </div>
+      <div class="doc-actions">
+        <button class="bar-btn" id="btnUndo" type="button" title="撤销 ⌘Z" disabled>撤销</button>
+        <button class="bar-btn" id="btnRedo" type="button" title="重做 ⇧⌘Z" disabled>重做</button>
+        <button class="bar-btn primary" id="btnSave" type="button" title="保存 ⌘S" disabled>保存</button>
+      </div>
+    </header>
+    <div class="editor-body">
+      <nav class="thumb-rail" id="thumbRail" aria-label="幻灯片"></nav>
+      <section class="stage-viewport" id="stageViewport" aria-label="幻灯片画布">
+        <div class="stage-center">
+          <div class="stage-surface" id="stageSurface" hidden>
+            <div class="slide-canvas" id="slideCanvas"></div>
+            <div class="hover-frame" id="hoverFrame" hidden><span id="hoverTag"></span></div>
+            <div class="selection-frame" id="selectionFrame" hidden>
+              <i class="nw"></i><i class="n"></i><i class="ne"></i><i class="e"></i>
+              <i class="se"></i><i class="s"></i><i class="sw"></i><i class="w"></i>
+            </div>
+            <div class="edit-pill float" id="editPill" hidden>
+              <button id="editDragGrip" type="button" title="按住拖动元素位置">⠿ 拖动移位</button>
+              <button id="btnEditTextNow" type="button">改字</button>
+              <span class="parent-buttons" id="editParentBtns"></span>
+            </div>
+            <form class="comment-popover float" id="commentPopover" aria-label="选区批注输入框" hidden>
+              <div class="popover-target-bar">
+                <span id="popoverTargetName"></span>
+                <span class="parent-buttons" id="popoverParents"></span>
+              </div>
+              <div class="popover-input-row">
+                <input id="commentInput" type="text" placeholder="填写批注意见，回车回填" autocomplete="off" maxlength="1800" aria-label="批注意见">
+                <button class="bar-btn" id="btnCopyComment" type="button">复制批注标签</button>
+                <button type="submit" id="btnConfirmComment" title="追加到 AI 输入框" aria-label="确定批注">✓</button>
+              </div>
+            </form>
+          </div>
+          <div id="openMessage" class="open-message" role="status">正在读取 PowerPoint 文件…</div>
+        </div>
+      </section>
+    </div>
+    <section class="last-comment-bar" id="lastCommentBar" aria-label="最近提交的批注" hidden>
+      <span id="lastCommentText"></span>
+      <button class="bar-btn" id="btnCopyLastComment" type="button">复制批注标签</button>
+    </section>
+    <footer class="status-bar">
+      <div class="status-left"><span id="pageIndicator"></span><span id="statusTargetHint"></span></div>
+      <div class="zoom-controls" aria-label="缩放">
+        <button id="btnZoomOut" type="button" aria-label="缩小">−</button>
+        <output id="zoomLabel">100%</output>
+        <button id="btnZoomIn" type="button" aria-label="放大">+</button>
+      </div>
+    </footer>
+  </main>
+  <dialog id="conflictModal" aria-labelledby="conflictTitle">
+    <h2 id="conflictTitle">检测到文件版本冲突</h2>
+    <p>磁盘上的演示稿已更新。可以保留当前画布，或放弃本地未保存的修改并加载磁盘最新版。</p>
+    <form method="dialog">
+      <button class="bar-btn" id="btnKeepCanvas" value="keep">保留当前画布</button>
+      <button class="bar-btn primary" id="btnReloadDisk" value="reload">加载磁盘最新版</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/src/pptx/stage.ts"></script>
+</body>
+</html>

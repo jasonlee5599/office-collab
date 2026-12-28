@@ -1,0 +1,71 @@
+{
+  "name": "office-collab",
+  "version": "0.1.0",
+  "description": "Preview PowerPoint (.pptx) slides side by side with conversations, target table cells or grouped sub-shapes for structured annotations, and make lossless text or position edits in place.",
+  "skills": "./skills/",
+  "author": {
+    "name": "jasonlee5599",
+    "url": "https://github.com/jasonlee5599"
+  },
+  "homepage": "https://github.com/jasonlee5599/office-collab",
+  "repository": "https://github.com/jasonlee5599/office-collab",
+  "license": "MIT",
+  "keywords": [
+    "pptx",
+    "powerpoint",
+    "slides",
+    "annotation",
+    "collaboration",
+    "presentation"
+  ],
+  "extensions": {
+    "pro.mira": {
+      "apiVersion": 1,
+      "engines": ">=0.0.931",
+      "displayName": "Office Collab",
+      "displayNameZh": "办公协同画布",
+      "category": "documents",
+      "icon": "pro.mira/assets/icon.png",
+      "cover": "pro.mira/assets/cover.png",
+      "permissions": ["artifact:read", "artifact:write"],
+      "descriptionZh": "在对话旁直观浏览、批注与微调 PowerPoint（.pptx）演示稿：批注模式支持表格单元格、文本段落与组合子形状精准点选及一键上钻父容器，生成结构化定位标签回填聊天框或一键复制；编辑模式支持原位双击改字、拖拽移位、撤销重做与节点级无损保存，完整保留母版、图表与媒体资源。",
+      "screenshots": [
+        {
+          "src": "pro.mira/assets/screenshots/01-annotate-cell.png",
+          "caption": "Annotate a selected table cell",
+          "captionZh": "点选表格单元格并填写批注"
+        },
+        {
+          "src": "pro.mira/assets/screenshots/02-edit-canvas.png",
+          "caption": "Move slide elements on the canvas",
+          "captionZh": "在画布上拖动幻灯片元素"
+        },
+        {
+          "src": "pro.mira/assets/screenshots/03-conflict-guard.png",
+          "caption": "Protect edits when the source file changes",
+          "captionZh": "源文件发生变更时提示保存冲突"
+        }
+      ],
+      "contributes": {
+        "viewers": [
+          {
+            "id": "pptx-view",
+            "title": "Office Collab",
+            "titleZh": "办公协同画布",
+            "mode": "view",
+            "ui": "pro.mira/ui/pptx-viewer.html",
+            "files": { "patterns": ["*.pptx"] }
+          },
+          {
+            "id": "pptx-edit",
+            "title": "Office Collab",
+            "titleZh": "办公协同画布",
+            "mode": "edit",
+            "ui": "pro.mira/ui/pptx-viewer.html",
+            "files": { "patterns": ["*.pptx"] }
+          }
+        ]
+      }
+    }
+  }
+}
