@@ -71,8 +71,8 @@ async function appendAnnotation(line) {
   const ui = window.space?.ui;
   if (!ui?.fillComposer) return false;
   try {
-    await ui.fillComposer(line, { mode: "append" });
-    return true;
+    const result = await ui.fillComposer(line, { mode: "append" });
+    return !(result && result.ok === false);
   } catch {
     return false;
   }

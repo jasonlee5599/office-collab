@@ -16,7 +16,7 @@ interface Space {
     onChange(callback: () => void): () => void;
   };
   ui: {
-    fillComposer?(text: string, options: { mode: 'append' }): void | Promise<void>;
+    fillComposer?(text: string, options: { mode: 'append' }): void | Promise<void | { ok: boolean; code?: string }>;
     toast?(text: string): void;
     dirty?(dirty: boolean): void;
     onSave?(callback: () => void): () => void;
@@ -102,9 +102,9 @@ export async function appendAnnotation(line: string): Promise<boolean> {
   const ui = window.space?.ui;
   if (!ui?.fillComposer) return false;
   try {
-    await ui.fillComposer(line, { mode: 'append' });
-    // Mira 0.0.931 acknowledges neither delivery nor composer visibility.
-    return true;
+    const result = await ui.fillComposer(line, { mode: 'append' });
+    // Mira 0.0.941+ answers { ok: false, code } when nothing was filled in; older versions acknowledge nothing.
+    return !(result && result.ok === false);
   } catch {
     return false;
   }
